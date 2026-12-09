@@ -1,0 +1,26 @@
+From c23967a450850a694f88e4cb2f7eac7c3e6c3cda Mon Sep 17 00:00:00 2001
+From: OO <16506343+miner7222@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 20:27:15 +0900
+Subject: [PATCH] Fail Meishe web requests locally
+
+Return the existing network error before opening a connection so the
+native caller still receives the usual request completion callback.
+---
+ .../com/cdv/effect/io/NvWebProtocalRequestManager$Worker.smali  | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/smali/com/cdv/effect/io/NvWebProtocalRequestManager$Worker.smali b/smali/com/cdv/effect/io/NvWebProtocalRequestManager$Worker.smali
+index c6226226a7785682c189db1d0a6babee1fc9908a..b41a900c77dab43911ee2eb44d1b2e7114cbf4db 100644
+--- a/smali/com/cdv/effect/io/NvWebProtocalRequestManager$Worker.smali
++++ b/smali/com/cdv/effect/io/NvWebProtocalRequestManager$Worker.smali
+@@ -78,6 +78,8 @@
+ 
+     const/4 v5, 0x2
+ 
++    return v5
++
+     const/4 v6, 0x1
+ 
+     const/4 v7, 0x0
+-- 
+2.43.0

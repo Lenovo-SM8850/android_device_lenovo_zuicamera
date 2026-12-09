@@ -1,0 +1,60 @@
+From 1a23383693fdf3fbd39fdcd50df32b75783829fc Mon Sep 17 00:00:00 2001
+From: OO <16506343+miner7222@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 20:27:15 +0900
+Subject: [PATCH] Skip document SDK cloud token initialization
+
+The camera uses local scanning and OCR engines. Skip the threads' online
+token paths while retaining the SDKs' local initialization callbacks.
+---
+ .../com/lenovo/device/dolphin/sdk/Dolphin$1.smali    | 12 +-----------
+ .../com/lenovo/device/orca/sdk/Orca$1.smali          | 12 +-----------
+ 2 files changed, 2 insertions(+), 22 deletions(-)
+
+diff --git a/smali_classes2/com/lenovo/device/dolphin/sdk/Dolphin$1.smali b/smali_classes2/com/lenovo/device/dolphin/sdk/Dolphin$1.smali
+index aacaff52fa9e569ba35793dc1b26237dacc20c21..e10a1a455b39ddbb0e7a190569b0b9a73f1a3102 100644
+--- a/smali_classes2/com/lenovo/device/dolphin/sdk/Dolphin$1.smali
++++ b/smali_classes2/com/lenovo/device/dolphin/sdk/Dolphin$1.smali
+@@ -52,17 +52,7 @@
+     .locals 5
+ 
+     .line 1
+-    iget-object v0, p0, Lcom/lenovo/device/dolphin/sdk/Dolphin$1;->val$context:Landroid/content/Context;
+-
+-    invoke-virtual {v0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    const-string v1, "android.permission.INTERNET"
+-
+-    invoke-static {v0, v1}, Lcom/lenovo/device/dolphin/impl/permission/b;->a(Landroid/content/Context;Ljava/lang/String;)Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     .line 2
+     invoke-static {}, Lcom/lenovo/device/dolphin/b/a/h;->a()Lcom/lenovo/device/dolphin/b/a/h;
+diff --git a/smali_classes2/com/lenovo/device/orca/sdk/Orca$1.smali b/smali_classes2/com/lenovo/device/orca/sdk/Orca$1.smali
+index 4e417fbd8aa51e1d81687ee79587d02e8b01087f..ebff003149a10c1a6d57ba9b7d0641bc8aa98e84 100644
+--- a/smali_classes2/com/lenovo/device/orca/sdk/Orca$1.smali
++++ b/smali_classes2/com/lenovo/device/orca/sdk/Orca$1.smali
+@@ -52,17 +52,7 @@
+     .locals 5
+ 
+     .line 1
+-    iget-object v0, p0, Lcom/lenovo/device/orca/sdk/Orca$1;->val$context:Landroid/content/Context;
+-
+-    invoke-virtual {v0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    const-string v1, "android.permission.INTERNET"
+-
+-    invoke-static {v0, v1}, Ld/b;->a(Landroid/content/Context;Ljava/lang/String;)Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 
+-- 
+2.43.0
