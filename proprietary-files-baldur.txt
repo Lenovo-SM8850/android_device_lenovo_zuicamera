@@ -1,0 +1,5 @@
+## All proprietary files from this list, unless pinned and noted otherwise,
+## are from baldur (TB323FU_CN_OPEN_USER_Q00037.0_A17_ZUXOS_2.5.10.084_ST_261119).
+
+# Camera
+system/priv-app/ZuiCamera/ZuiCamera.apk;OVERRIDES=Aperture
