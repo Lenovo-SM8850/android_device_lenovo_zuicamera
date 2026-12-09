@@ -1,0 +1,60 @@
+From 1f08c53397aa7b4f1e54e460f84258aeee2c40b5 Mon Sep 17 00:00:00 2001
+From: OO <16506343+miner7222@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 20:27:15 +0900
+Subject: [PATCH] Assume a global region
+
+Use the global region features without a Lenovo region property.
+---
+ .../camera/developer/common/ApiHelper.smali   | 36 ++-----------------
+ 1 file changed, 2 insertions(+), 34 deletions(-)
+
+diff --git a/smali_classes2/com/zui/camera/developer/common/ApiHelper.smali b/smali_classes2/com/zui/camera/developer/common/ApiHelper.smali
+index 84875ccfb3adde3e83ff0bf8395ccdbf2135d889..400ea9de2cad341b6c07e2f0ec1911479e560fa0 100644
+--- a/smali_classes2/com/zui/camera/developer/common/ApiHelper.smali
++++ b/smali_classes2/com/zui/camera/developer/common/ApiHelper.smali
+@@ -943,41 +943,9 @@
+ .end method
+ 
+ .method public static isRow()Z
+-    .locals 2
+-
+-    const-string v0, "ro.config.zui.region"
+-
+-    const-string v1, ""
+-
+-    .line 98
+-    invoke-static {v0, v1}, Lcom/zui/camera/developer/common/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    if-eqz v0, :cond_0
+-
+-    .line 100
+-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v1
+-
+-    if-nez v1, :cond_0
+-
+-    .line 101
+-    invoke-virtual {v0}, Ljava/lang/String;->toUpperCase()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const-string v1, "ROW"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    return v0
++    .locals 1
+ 
+-    :cond_0
+-    const/4 v0, 0x0
++    const/4 v0, 0x1
+ 
+     return v0
+ .end method
+-- 
+2.43.0
