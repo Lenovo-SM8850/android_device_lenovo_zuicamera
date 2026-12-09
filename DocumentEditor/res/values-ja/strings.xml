@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">ドキュメントエディター</string>
+    <string name="page_number">%1$d ページ目</string>
+    <string name="add_pages">ページを追加</string>
+    <string name="rotate">回転</string>
+    <string name="edit">編集</string>
+    <string name="delete">削除</string>
+    <string name="page_deleted">ページを削除しました。</string>
+    <string name="undo">元に戻す</string>
+    <string name="move_up">上に移動</string>
+    <string name="move_down">下に移動</string>
+    <string name="save_pdf">PDF として保存</string>
+    <string name="file_name">ファイル名</string>
+    <string name="file_name_empty">ファイル名を入力してください。</string>
+    <string name="file_name_slash">名前にスラッシュは使用できません。</string>
+    <string name="save">保存</string>
+    <string name="saving">保存中…</string>
+    <string name="saving_progress">%2$d ページ中 %1$d ページ目</string>
+    <string name="pdf_saved">PDF 保存完了</string>
+    <string name="open">開く</string>
+    <string name="share">共有</string>
+    <string name="done">完了</string>
+    <string name="save_failed">PDF を保存できませんでした。</string>
+    <plurals name="page_count">
+        <item quantity="other">%d ページ</item>
+    </plurals>
+    <plurals name="pages_unreadable">
+        <item quantity="other">%d ページを開けませんでした。</item>
+    </plurals>
+</resources>

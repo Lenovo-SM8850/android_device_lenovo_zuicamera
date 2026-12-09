@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Редактор документов</string>
+    <string name="page_number">Страница %1$d</string>
+    <string name="add_pages">Добавить страницы</string>
+    <string name="rotate">Повернуть</string>
+    <string name="edit">Изменить</string>
+    <string name="delete">Удалить</string>
+    <string name="page_deleted">Страница удалена</string>
+    <string name="undo">Отменить</string>
+    <string name="move_up">Переместить вверх</string>
+    <string name="move_down">Переместить вниз</string>
+    <string name="save_pdf">Сохранить как PDF</string>
+    <string name="file_name">Имя файла</string>
+    <string name="file_name_empty">Введите имя файла.</string>
+    <string name="file_name_slash">Имя не может содержать косую черту.</string>
+    <string name="save">Сохранить</string>
+    <string name="saving">Сохранение…</string>
+    <string name="saving_progress">Страница %1$d из %2$d</string>
+    <string name="pdf_saved">PDF сохранён</string>
+    <string name="open">Открыть</string>
+    <string name="share">Поделиться</string>
+    <string name="done">Готово</string>
+    <string name="save_failed">Не удалось сохранить PDF</string>
+    <plurals name="page_count">
+        <item quantity="one">%d страница</item>
+        <item quantity="few">%d страницы</item>
+        <item quantity="many">%d страниц</item>
+        <item quantity="other">%d страницы</item>
+    </plurals>
+    <plurals name="pages_unreadable">
+        <item quantity="one">Не удалось открыть %d страницу</item>
+        <item quantity="few">Не удалось открыть %d страницы</item>
+        <item quantity="many">Не удалось открыть %d страниц</item>
+        <item quantity="other">Не удалось открыть %d страницы</item>
+    </plurals>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">文档编辑器</string>
+    <string name="page_number">第 %1$d 页</string>
+    <string name="add_pages">添加页面</string>
+    <string name="rotate">旋转</string>
+    <string name="edit">编辑</string>
+    <string name="delete">删除</string>
+    <string name="page_deleted">页面已删除</string>
+    <string name="undo">撤销</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="save_pdf">保存为 PDF</string>
+    <string name="file_name">文件名</string>
+    <string name="file_name_empty">请输入文件名。</string>
+    <string name="file_name_slash">名称不能包含斜杠。</string>
+    <string name="save">保存</string>
+    <string name="saving">正在保存…</string>
+    <string name="saving_progress">第 %1$d 页，共 %2$d 页</string>
+    <string name="pdf_saved">PDF 已保存</string>
+    <string name="open">打开</string>
+    <string name="share">分享</string>
+    <string name="done">完成</string>
+    <string name="save_failed">无法保存 PDF</string>
+    <plurals name="page_count">
+        <item quantity="other">%d 页</item>
+    </plurals>
+    <plurals name="pages_unreadable">
+        <item quantity="other">无法打开 %d 页</item>
+    </plurals>
+</resources>
