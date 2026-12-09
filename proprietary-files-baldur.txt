@@ -2,4 +2,6 @@
 ## are from baldur (TB323FU_CN_OPEN_USER_Q00037.0_A17_ZUXOS_2.5.10.084_ST_261119).
 
 # Camera
+system/etc/permissions/privapp-permissions-com.zui.camera.xml
+system/etc/sysconfig/initial-stopped-states-com.zui.camera.xml
 system/priv-app/ZuiCamera/ZuiCamera.apk;OVERRIDES=Aperture
