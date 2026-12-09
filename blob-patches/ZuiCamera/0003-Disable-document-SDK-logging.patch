@@ -1,0 +1,39 @@
+From 0400c9336a2b1ab7b93b9eb46ed578963ad6a609 Mon Sep 17 00:00:00 2001
+From: OO <16506343+miner7222@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 20:27:15 +0900
+Subject: [PATCH] Disable document SDK logging
+
+Keep logging disabled in the local scanning and OCR SDKs.
+---
+ .../com/lenovo/device/dolphin/impl/log/LogCollecter.smali      | 3 ---
+ .../com/lenovo/device/orca/impl/log/LogCollecter.smali         | 3 ---
+ 2 files changed, 6 deletions(-)
+
+diff --git a/smali_classes2/com/lenovo/device/dolphin/impl/log/LogCollecter.smali b/smali_classes2/com/lenovo/device/dolphin/impl/log/LogCollecter.smali
+index eac2ab9a912a5873c76baf4dd6c460df13ddadd4..f24bc9e7f81a209bca36aedf0b10d25a5c916781 100644
+--- a/smali_classes2/com/lenovo/device/dolphin/impl/log/LogCollecter.smali
++++ b/smali_classes2/com/lenovo/device/dolphin/impl/log/LogCollecter.smali
+@@ -772,8 +772,5 @@
+ .method public static setIsEnabled(Z)V
+     .locals 0
+ 
+-    .line 1
+-    sput-boolean p0, Lcom/lenovo/device/dolphin/impl/log/LogCollecter;->isEnabled:Z
+-
+     return-void
+ .end method
+diff --git a/smali_classes2/com/lenovo/device/orca/impl/log/LogCollecter.smali b/smali_classes2/com/lenovo/device/orca/impl/log/LogCollecter.smali
+index fc295a69742e198331c28f6f1896ee8ede473ad7..94ec761240a0b3f9afd7e7ce27fcaebac8e11541 100644
+--- a/smali_classes2/com/lenovo/device/orca/impl/log/LogCollecter.smali
++++ b/smali_classes2/com/lenovo/device/orca/impl/log/LogCollecter.smali
+@@ -327,8 +327,5 @@
+ .method public static setIsEnabled(Z)V
+     .locals 0
+ 
+-    .line 1
+-    sput-boolean p0, Lcom/lenovo/device/orca/impl/log/LogCollecter;->isEnabled:Z
+-
+     return-void
+ .end method
+-- 
+2.43.0

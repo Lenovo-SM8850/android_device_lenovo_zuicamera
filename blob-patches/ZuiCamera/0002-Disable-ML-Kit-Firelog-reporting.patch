@@ -1,0 +1,68 @@
+From b15ac689dde8aaef1648da93af9aa26b13743dfc Mon Sep 17 00:00:00 2001
+From: OO <16506343+miner7222@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 20:27:15 +0900
+Subject: [PATCH] Disable ML Kit Firelog reporting
+
+Store Firelog as disabled in the three ML Kit logging option builders.
+---
+ smali/com/google/android/gms/internal/mlkit_common/zzrs.smali | 4 +++-
+ .../android/gms/internal/mlkit_vision_barcode/zzwb.smali      | 4 +++-
+ .../android/gms/internal/mlkit_vision_common/zzly.smali       | 4 +++-
+ 3 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/smali/com/google/android/gms/internal/mlkit_common/zzrs.smali b/smali/com/google/android/gms/internal/mlkit_common/zzrs.smali
+index 182dafe064bbe5dd26bdf765c20fc410e8ea1783..9cf231c90bac6a366fa205300e04c97ab91ee7d1 100644
+--- a/smali/com/google/android/gms/internal/mlkit_common/zzrs.smali
++++ b/smali/com/google/android/gms/internal/mlkit_common/zzrs.smali
+@@ -27,10 +27,12 @@
+ .method public final zza(Z)Lcom/google/android/gms/internal/mlkit_common/zzsa;
+     .locals 1
+ 
+-    const/4 p1, 0x1
++    const/4 p1, 0x0
+ 
+     iput-boolean p1, p0, Lcom/google/android/gms/internal/mlkit_common/zzrs;->zzb:Z
+ 
++    const/4 p1, 0x1
++
+     iget-byte v0, p0, Lcom/google/android/gms/internal/mlkit_common/zzrs;->zzd:B
+ 
+     or-int/2addr p1, v0
+diff --git a/smali/com/google/android/gms/internal/mlkit_vision_barcode/zzwb.smali b/smali/com/google/android/gms/internal/mlkit_vision_barcode/zzwb.smali
+index cda3726abe5bcd9d5b1b78d9489dab994d8b8a11..c132b6617d380f9f060c8105bd178e6b1bb5c26d 100644
+--- a/smali/com/google/android/gms/internal/mlkit_vision_barcode/zzwb.smali
++++ b/smali/com/google/android/gms/internal/mlkit_vision_barcode/zzwb.smali
+@@ -27,10 +27,12 @@
+ .method public final zza(Z)Lcom/google/android/gms/internal/mlkit_vision_barcode/zzwg;
+     .locals 1
+ 
+-    const/4 p1, 0x1
++    const/4 p1, 0x0
+ 
+     iput-boolean p1, p0, Lcom/google/android/gms/internal/mlkit_vision_barcode/zzwb;->zzb:Z
+ 
++    const/4 p1, 0x1
++
+     iget-byte v0, p0, Lcom/google/android/gms/internal/mlkit_vision_barcode/zzwb;->zzd:B
+ 
+     or-int/2addr p1, v0
+diff --git a/smali/com/google/android/gms/internal/mlkit_vision_common/zzly.smali b/smali/com/google/android/gms/internal/mlkit_vision_common/zzly.smali
+index 4dc3e34148dcb6f8144bb2971a7de5ce6af3c6a4..5d4fe0a728cccd8e18fc668ed87fc4f52edfd15b 100644
+--- a/smali/com/google/android/gms/internal/mlkit_vision_common/zzly.smali
++++ b/smali/com/google/android/gms/internal/mlkit_vision_common/zzly.smali
+@@ -27,10 +27,12 @@
+ .method public final zza(Z)Lcom/google/android/gms/internal/mlkit_vision_common/zzmd;
+     .locals 1
+ 
+-    const/4 p1, 0x1
++    const/4 p1, 0x0
+ 
+     iput-boolean p1, p0, Lcom/google/android/gms/internal/mlkit_vision_common/zzly;->zzb:Z
+ 
++    const/4 p1, 0x1
++
+     iget-byte v0, p0, Lcom/google/android/gms/internal/mlkit_vision_common/zzly;->zzd:B
+ 
+     or-int/2addr p1, v0
+-- 
+2.43.0
