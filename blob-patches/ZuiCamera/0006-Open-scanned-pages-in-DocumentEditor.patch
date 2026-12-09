@@ -1,0 +1,61 @@
+From 3bfacff0a4152c410a045ff900d3663ddc74b4c4 Mon Sep 17 00:00:00 2001
+From: OO <16506343+miner7222@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 21:52:36 +0900
+Subject: [PATCH] Open scanned pages in DocumentEditor
+
+Hand the document pages to DocumentEditor instead of the missing stock
+editor and grant it read access to them.
+---
+ .../module/scanner/ScannerCaptureModule.smali    | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/smali_classes3/com/zui/camera/module/scanner/ScannerCaptureModule.smali b/smali_classes3/com/zui/camera/module/scanner/ScannerCaptureModule.smali
+index 9f25da3a..74b1f83a 100644
+--- a/smali_classes3/com/zui/camera/module/scanner/ScannerCaptureModule.smali
++++ b/smali_classes3/com/zui/camera/module/scanner/ScannerCaptureModule.smali
+@@ -7,11 +7,11 @@
+ 
+ 
+ # static fields
+-.field public static final DOCUMENT_EDIT_ACTION:Ljava/lang/String; = "com.lenovo.document.EDIT"
++.field public static final DOCUMENT_EDIT_ACTION:Ljava/lang/String; = "io.github.miner7222.documenteditor.action.EDIT"
+ 
+-.field public static final DOCUMENT_EDIT_CLS:Ljava/lang/String; = "com.lenovo.document.ui.activities.DocumentEditActivity"
++.field public static final DOCUMENT_EDIT_CLS:Ljava/lang/String; = "io.github.miner7222.documenteditor.EditActivity"
+ 
+-.field public static final DOCUMENT_EDIT_PKG:Ljava/lang/String; = "com.lenovo.document"
++.field public static final DOCUMENT_EDIT_PKG:Ljava/lang/String; = "io.github.miner7222.documenteditor"
+ 
+ .field public static final ORIGIN_URIS:Ljava/lang/String; = "origin_uris"
+ 
+@@ -1019,20 +1019,24 @@
+     .line 346
+     new-instance v3, Landroid/content/ComponentName;
+ 
+-    const-string v4, "com.lenovo.document"
++    const-string v4, "io.github.miner7222.documenteditor"
+ 
+-    const-string v5, "com.lenovo.document.ui.activities.DocumentEditActivity"
++    const-string v5, "io.github.miner7222.documenteditor.EditActivity"
+ 
+     invoke-direct {v3, v4, v5}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     .line 348
+     invoke-virtual {v2, v3}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
+ 
+-    const-string v3, "com.lenovo.document.EDIT"
++    const-string v3, "io.github.miner7222.documenteditor.action.EDIT"
+ 
+     .line 349
+     invoke-virtual {v2, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+ 
++    const/4 v3, 0x1
++
++    invoke-virtual {v2, v3}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
++
+     .line 350
+     iget-object v3, p0, Lcom/zui/camera/module/scanner/ScannerCaptureModule;->mScannerManager:Lcom/zui/camera/smartscanner/ScannerManager;
+ 
+-- 
+2.43.0
+
