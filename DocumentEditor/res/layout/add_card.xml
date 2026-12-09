@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/page_card_margin"
+    android:orientation="vertical"
+    android:padding="@dimen/page_card_padding"
+    android:background="@drawable/add_card_background"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- An empty page slot, so the card is as tall as the page cards. -->
+    <io.github.miner7222.documenteditor.PageThumbnailView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/add_slot"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/page_card_padding"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/add_pages"
+        android:textAppearance="@style/TextAppearance.SettingsLib.TitleSmall"
+        android:textColor="@color/settingslib_materialColorPrimary" />
+</LinearLayout>

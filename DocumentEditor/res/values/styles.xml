@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- For the Material components: the activity theme is not a Material theme. -->
+    <style name="Theme.DocumentEditor.Material" parent="@style/Theme.Material3Expressive.DynamicColors.DayNight" />
+
+    <style name="Widget.DocumentEditor.SaveButton" parent="@style/Widget.Material3Expressive.ExtendedFloatingActionButton.Small">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Material3Expressive.FloatingActionButton.Primary</item>
+    </style>
+</resources>

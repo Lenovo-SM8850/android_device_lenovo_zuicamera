@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- The 80dp button and its margins. -->
+    <dimen name="save_button_clearance">112dp</dimen>
+</resources>

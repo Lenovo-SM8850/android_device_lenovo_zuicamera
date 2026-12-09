@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/settingslib_expressive_radius_small" />
+            <stroke
+                android:width="@dimen/add_slot_stroke"
+                android:color="@color/settingslib_materialColorOutline"
+                android:dashWidth="@dimen/add_slot_dash"
+                android:dashGap="@dimen/add_slot_gap" />
+        </shape>
+    </item>
+    <item
+        android:width="@dimen/add_icon_size"
+        android:height="@dimen/add_icon_size"
+        android:drawable="@drawable/ic_add"
+        android:gravity="center" />
+</layer-list>

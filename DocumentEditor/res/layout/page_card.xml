@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/page_card_margin"
+    android:orientation="vertical"
+    android:padding="@dimen/page_card_padding"
+    android:background="@drawable/page_card_background"
+    android:clickable="true"
+    android:focusable="true">
+
+    <io.github.miner7222.documenteditor.PageThumbnailView
+        android:id="@+id/page_thumbnail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/page_thumbnail_background"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/page_number"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/page_card_padding"
+        android:duplicateParentState="true"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.SettingsLib.TitleSmall"
+        android:textColor="@color/page_card_text"
+        android:importantForAccessibility="no" />
+</LinearLayout>

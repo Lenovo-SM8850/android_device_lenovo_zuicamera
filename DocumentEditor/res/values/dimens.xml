@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Space on each side of the grid: with the card margin it makes the 16dp window margin. -->
+    <dimen name="page_grid_padding">12dp</dimen>
+    <!-- Half of the 8dp gap between two cards. -->
+    <dimen name="page_card_margin">4dp</dimen>
+    <dimen name="page_card_padding">8dp</dimen>
+    <dimen name="add_icon_size">32dp</dimen>
+    <dimen name="add_slot_stroke">1dp</dimen>
+    <dimen name="add_slot_dash">6dp</dimen>
+    <dimen name="add_slot_gap">4dp</dimen>
+    <dimen name="save_button_margin">16dp</dimen>
+    <!-- Scroll room below the last row: the 56dp button and its margins. -->
+    <dimen name="save_button_clearance">88dp</dimen>
+</resources>

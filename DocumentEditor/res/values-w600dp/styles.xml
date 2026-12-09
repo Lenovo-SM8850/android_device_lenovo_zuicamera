@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <style name="Widget.DocumentEditor.SaveButton" parent="@style/Widget.Material3Expressive.ExtendedFloatingActionButton.Medium">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.Material3Expressive.FloatingActionButton.Primary</item>
+    </style>
+</resources>
