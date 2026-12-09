@@ -1,0 +1,219 @@
+From f2b52ff58e167de93daf8c682a7921fd0e4af3d2 Mon Sep 17 00:00:00 2001
+From: OO <16506343+miner7222@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 20:29:07 +0900
+Subject: [PATCH] Support third-party galleries
+
+Send standard review intents for the captured media. If no viewer handles
+review, use a generic view intent after unlocking secure camera sessions.
+Secure camera only opens media taken during the current locked session.
+---
+ ...CameraActivity$GalleryUnlockCallback.smali |  48 +++++++++
+ .../com/zui/camera/CameraActivity.smali       | 102 +++++++++++++++++-
+ 2 files changed, 149 insertions(+), 1 deletion(-)
+ create mode 100644 smali_classes2/com/zui/camera/CameraActivity$GalleryUnlockCallback.smali
+
+diff --git a/smali_classes2/com/zui/camera/CameraActivity$GalleryUnlockCallback.smali b/smali_classes2/com/zui/camera/CameraActivity$GalleryUnlockCallback.smali
+new file mode 100644
+index 0000000000000000000000000000000000000000..604277434eecbd43fe76e3fe28352f6560e00dfa
+--- /dev/null
++++ b/smali_classes2/com/zui/camera/CameraActivity$GalleryUnlockCallback.smali
+@@ -0,0 +1,48 @@
++.class final Lcom/zui/camera/CameraActivity$GalleryUnlockCallback;
++.super Landroid/app/KeyguardManager$KeyguardDismissCallback;
++
++.field private final context:Landroid/content/Context;
++
++.field private final intent:Landroid/content/Intent;
++
++.method constructor <init>(Landroid/content/Context;Landroid/content/Intent;)V
++    .locals 0
++
++    invoke-direct {p0}, Landroid/app/KeyguardManager$KeyguardDismissCallback;-><init>()V
++
++    iput-object p1, p0, Lcom/zui/camera/CameraActivity$GalleryUnlockCallback;->context:Landroid/content/Context;
++
++    iput-object p2, p0, Lcom/zui/camera/CameraActivity$GalleryUnlockCallback;->intent:Landroid/content/Intent;
++
++    return-void
++.end method
++
++.method public onDismissSucceeded()V
++    .locals 2
++
++    :try_start_0
++    iget-object v0, p0, Lcom/zui/camera/CameraActivity$GalleryUnlockCallback;->context:Landroid/content/Context;
++
++    iget-object v1, p0, Lcom/zui/camera/CameraActivity$GalleryUnlockCallback;->intent:Landroid/content/Intent;
++
++    invoke-virtual {v0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v1
++
++    invoke-static {}, Lcom/zui/camera/CameraActivity;->access$000()Lcom/zui/camera/developer/debug/Log$Tag;
++
++    move-result-object v0
++
++    invoke-virtual {v1}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
++
++    move-result-object v1
++
++    invoke-static {v0, v1}, Lcom/zui/camera/developer/debug/Log;->e(Lcom/zui/camera/developer/debug/Log$Tag;Ljava/lang/String;)V
++
++    return-void
++.end method
+diff --git a/smali_classes2/com/zui/camera/CameraActivity.smali b/smali_classes2/com/zui/camera/CameraActivity.smali
+index 0670aee1de5462fd958ea4ab0d341c55605276cc..99e8aa910a24b8a5d77503861b22474bdd075508 100644
+--- a/smali_classes2/com/zui/camera/CameraActivity.smali
++++ b/smali_classes2/com/zui/camera/CameraActivity.smali
+@@ -2194,6 +2194,7 @@
+     move-result-object v0
+ 
+     invoke-interface {v0}, Lcom/zui/camera/ui/IEffectFilterUIHelper;->hideEffectUiAtOnce()V
++    goto :cond_1
+ 
+     .line 2509
+     iget-object v0, p0, Lcom/zui/camera/CameraActivity;->mAppContext:Landroid/content/Context;
+@@ -2415,7 +2416,7 @@
+ .end method
+ 
+ .method private launchThirdGalleryAPP()V
+-    .locals 4
++    .locals 6
+ 
+     .line 2522
+     invoke-virtual {p0}, Lcom/zui/camera/CameraActivity;->getActivityContext()Landroid/content/Context;
+@@ -2482,7 +2483,53 @@
+     :goto_0
+     iget-object v3, p0, Lcom/zui/camera/CameraActivity;->mLatestUri:Landroid/net/Uri;
+ 
++    invoke-virtual {p0}, Lcom/zui/camera/CameraActivity;->isSecureCamera()Z
++
++    move-result v4
++
++    if-eqz v4, :set_review_data
++
++    iget-object v2, p0, Lcom/zui/camera/CameraActivity;->mMediaDataLoader:Lcom/zui/camera/data/MediaDataLoader;
++
++    if-eqz v2, :goto_1
++
++    invoke-virtual {p0}, Lcom/zui/camera/CameraActivity;->getSecureDataHelper()Lcom/zui/camera/data/SecureDataHelper;
++
++    move-result-object v3
++
++    invoke-virtual {p0}, Lcom/zui/camera/CameraActivity;->getContentResolver()Landroid/content/ContentResolver;
++
++    move-result-object v5
++
++    invoke-virtual {v3, v5, v2}, Lcom/zui/camera/data/SecureDataHelper;->getLatestMediaData(Landroid/content/ContentResolver;Lcom/zui/camera/data/MediaDataLoader;)Lcom/zui/camera/data/MediaDataItem;
++
++    move-result-object v2
++
++    if-eqz v2, :goto_1
++
++    invoke-virtual {v2}, Lcom/zui/camera/data/MediaDataItem;->getUri()Landroid/net/Uri;
++
++    move-result-object v3
++
++    invoke-virtual {v2}, Lcom/zui/camera/data/MediaDataItem;->getMimeType()Ljava/lang/String;
++
++    move-result-object v2
++
++    :set_review_data
+     invoke-virtual {v1, v3, v2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
++    const-string v3, "android.provider.action.REVIEW"
++
++    if-eqz v4, :set_review_action
++
++    const-string v3, "android.provider.action.REVIEW_SECURE"
++
++    :set_review_action
++    invoke-virtual {v1, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
++
++    const v3, 0x10000001
++
++    invoke-virtual {v1, v3}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
++    goto :cond_1
+ 
+     .line 2530
+     invoke-static {}, Lcom/zui/camera/developer/common/ApiHelper;->isRow()Z
+@@ -2530,6 +2577,7 @@
+     :try_start_0
+     invoke-virtual {v0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+     :try_end_0
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_0 .. :try_end_0} :catch_no_review
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+     goto :goto_1
+@@ -2546,6 +2594,47 @@
+ 
+     invoke-static {v0, p0}, Lcom/zui/camera/developer/debug/Log;->e(Lcom/zui/camera/developer/debug/Log$Tag;Ljava/lang/String;)V
+ 
++    goto :goto_1
++
++    :catch_no_review
++    move-exception v3
++
++    :try_start_fallback
++    const-string v3, "android.intent.action.VIEW"
++
++    invoke-virtual {v1, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
++
++    if-eqz v4, :start_view
++
++    const-class v3, Landroid/app/KeyguardManager;
++
++    invoke-virtual {p0, v3}, Lcom/zui/camera/CameraActivity;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Landroid/app/KeyguardManager;
++
++    if-eqz v3, :goto_1
++
++    invoke-virtual {v3}, Landroid/app/KeyguardManager;->isKeyguardLocked()Z
++
++    move-result v2
++
++    if-eqz v2, :start_view
++
++    new-instance v2, Lcom/zui/camera/CameraActivity$GalleryUnlockCallback;
++
++    invoke-direct {v2, v0, v1}, Lcom/zui/camera/CameraActivity$GalleryUnlockCallback;-><init>(Landroid/content/Context;Landroid/content/Intent;)V
++
++    invoke-virtual {v3, p0, v2}, Landroid/app/KeyguardManager;->requestDismissKeyguard(Landroid/app/Activity;Landroid/app/KeyguardManager$KeyguardDismissCallback;)V
++
++    goto :goto_1
++
++    :start_view
++    invoke-virtual {v0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
++    :try_end_fallback
++    .catch Ljava/lang/Exception; {:try_start_fallback .. :try_end_fallback} :catch_0
++
+     :goto_1
+     return-void
+ .end method
+@@ -9832,6 +9921,17 @@
+ 
+     .line 2570
+     :cond_2
++    invoke-virtual {p0}, Lcom/zui/camera/CameraActivity;->isSecureCamera()Z
++
++    move-result v1
++
++    if-eqz v1, :load_latest_gallery
++
++    invoke-direct {p0}, Lcom/zui/camera/CameraActivity;->launchGallery()V
++
++    return-void
++
++    :load_latest_gallery
+     iget-object v1, p0, Lcom/zui/camera/CameraActivity;->mMediaDataLoader:Lcom/zui/camera/data/MediaDataLoader;
+ 
+     if-eqz v1, :cond_3
+-- 
+2.43.0

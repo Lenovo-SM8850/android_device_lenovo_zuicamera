@@ -49,7 +49,7 @@ def zuicamera_module(device: str, *device_patches: str) -> ExtractUtilsModule:
 
 if __name__ == '__main__':
     utils = ExtractUtils(
-        zuicamera_module('baldur'),
-        [zuicamera_module('wuji')],
+        zuicamera_module('baldur', 'blob-patches/ZuiCamera-baldur'),
+        [zuicamera_module('wuji', 'blob-patches/ZuiCamera-wuji')],
     )
     utils.run()
